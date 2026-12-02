@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经纬图房</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main>
+<header>
+<h1>经纬图房</h1><label>导入织稿 <input type="file" id="upload" accept=".json"></label><button id="demo">示例织稿</button></header>
+<div class="layout">
+<article>
+<form id="view"><label>经向拼接 <select name="across"><option>1</option><option selected>2</option><option>3</option></select></label><label>纬向拼接 <select name="down"><option>1</option><option selected>2</option><option>3</option></select></label><label>浮长门槛 <input name="limit" type="number" min="1" max="144" value="3"></label><label><input name="back" type="checkbox"> 翻看反面</label></form>
+<div id="preview" aria-label="织物组织图"></div><p id="cell"></p><p id="status" role="status"></p>
+<div><button id="svg">下载图样</button><label><input id="markers" type="checkbox" checked> 浮长标记</label> <button id="json">下载织稿</button></div></article>
+<aside>
+<form id="draft"><label>综框数 <input name="shafts" type="number" min="2" max="12" required></label><label>穿综（从左至右） <input name="ends" required></label><label>逐纬提综（每纬一行，空综写 -） <textarea name="picks" rows="6" required></textarea></label><label>调色板 <input name="colors" required></label>
+<div id="swatches"></div><label>经纱色编号 <input name="warp" required></label><label>纬纱色编号 <input name="weft" required></label><button type="submit">计算组织</button></form>
+<table><caption>综框负载</caption>
+<thead><tr><th>综框</th><th>经数</th><th>提综次数</th></tr></thead>
+<tbody id="usage"></tbody></table></aside></div></main>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

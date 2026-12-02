@@ -1,0 +1,220 @@
+{
+  "name": "solo-0071-warp-drawdown",
+  "product_title": "经纬图房",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "loom/draft.js",
+      "path": "loom/draft.js",
+      "symbols": [
+        "parseDraft"
+      ]
+    },
+    {
+      "id": "loom/threading.js",
+      "path": "loom/threading.js",
+      "symbols": [
+        "threading"
+      ]
+    },
+    {
+      "id": "loom/liftplan.js",
+      "path": "loom/liftplan.js",
+      "symbols": [
+        "liftplan"
+      ]
+    },
+    {
+      "id": "loom/shaft-usage.js",
+      "path": "loom/shaft-usage.js",
+      "symbols": [
+        "shaftUsage"
+      ]
+    },
+    {
+      "id": "loom/interlace.js",
+      "path": "loom/interlace.js",
+      "symbols": [
+        "interlace"
+      ]
+    },
+    {
+      "id": "loom/cell-color.js",
+      "path": "loom/cell-color.js",
+      "symbols": [
+        "cellColor"
+      ]
+    },
+    {
+      "id": "loom/inspect.js",
+      "path": "loom/inspect.js",
+      "symbols": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "loom/compose.js",
+      "path": "loom/compose.js",
+      "symbols": [
+        "compose"
+      ]
+    },
+    {
+      "id": "loom/repeat.js",
+      "path": "loom/repeat.js",
+      "symbols": [
+        "repeatGrid"
+      ]
+    },
+    {
+      "id": "loom/runs.js",
+      "path": "loom/runs.js",
+      "symbols": [
+        "runs"
+      ]
+    },
+    {
+      "id": "loom/warp-floats.js",
+      "path": "loom/warp-floats.js",
+      "symbols": [
+        "warpFloats"
+      ]
+    },
+    {
+      "id": "loom/weft-floats.js",
+      "path": "loom/weft-floats.js",
+      "symbols": [
+        "weftFloats"
+      ]
+    },
+    {
+      "id": "loom/export-draft.js",
+      "path": "loom/export-draft.js",
+      "symbols": [
+        "exportDraft"
+      ]
+    },
+    {
+      "id": "loom/export-svg.js",
+      "path": "loom/export-svg.js",
+      "symbols": [
+        "renderSvg"
+      ]
+    },
+    {
+      "id": "loom/float-svg.js",
+      "path": "loom/float-svg.js",
+      "symbols": [
+        "floatSvg"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "draft",
+      "name": "读入织稿",
+      "entry": "浏览器中的「读入织稿」流程",
+      "success": "解析穿综和逐纬提综，统计每综的经纱量",
+      "failure": "重复提综及越界综号无法计算",
+      "verification": "node tools/preview-check.js draft",
+      "steps": [
+        "loom/draft.js (parseDraft)",
+        "loom/threading.js (threading)",
+        "loom/liftplan.js (liftplan)",
+        "loom/shaft-usage.js (shaftUsage)"
+      ],
+      "module_ids": [
+        "loom/draft.js",
+        "loom/threading.js",
+        "loom/liftplan.js",
+        "loom/shaft-usage.js"
+      ]
+    },
+    {
+      "id": "interlace",
+      "name": "查看交织线",
+      "entry": "浏览器中的「查看交织线」流程",
+      "success": "解算可见纱线，再读回选中格的行列和纱色",
+      "failure": "错误综框会把可见纱线换成另一方向",
+      "verification": "node tools/preview-check.js interlace",
+      "steps": [
+        "loom/interlace.js (interlace)",
+        "loom/cell-color.js (cellColor)",
+        "loom/inspect.js (inspect)",
+        "loom/compose.js (compose)"
+      ],
+      "module_ids": [
+        "loom/interlace.js",
+        "loom/cell-color.js",
+        "loom/inspect.js",
+        "loom/compose.js"
+      ]
+    },
+    {
+      "id": "floats",
+      "name": "扫描重复织样的浮纱",
+      "entry": "浏览器中的「扫描重复织样的浮纱」流程",
+      "success": "铺开织样再沿经纬查找连续浮段",
+      "failure": "逐砖扫描将漏掉跨重复边界的浮段",
+      "verification": "node tools/preview-check.js floats",
+      "steps": [
+        "loom/repeat.js (repeatGrid)",
+        "loom/runs.js (runs)",
+        "loom/warp-floats.js (warpFloats)",
+        "loom/weft-floats.js (weftFloats)"
+      ],
+      "module_ids": [
+        "loom/repeat.js",
+        "loom/runs.js",
+        "loom/warp-floats.js",
+        "loom/weft-floats.js"
+      ]
+    },
+    {
+      "id": "reverse",
+      "name": "翻面校样",
+      "entry": "浏览器中的「翻面校样」流程",
+      "success": "按反面坐标与上下纱重算组织",
+      "failure": "只更换底色会错误保留正面的上纱",
+      "verification": "node tools/preview-check.js reverse",
+      "steps": [
+        "loom/compose.js (compose)",
+        "loom/repeat.js (repeatGrid)",
+        "loom/inspect.js (inspect)"
+      ],
+      "module_ids": [
+        "loom/compose.js",
+        "loom/repeat.js",
+        "loom/inspect.js"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "输出图样和织稿",
+      "entry": "浏览器中的「输出图样和织稿」流程",
+      "success": "导出当前织稿或绘成带浮纱标记的矢量图",
+      "failure": "标记切换改变 SVG，织稿仍可重读",
+      "verification": "node tools/preview-check.js export",
+      "steps": [
+        "loom/draft.js (parseDraft)",
+        "loom/export-draft.js (exportDraft)",
+        "loom/export-svg.js (renderSvg)",
+        "loom/float-svg.js (floatSvg)"
+      ],
+      "module_ids": [
+        "loom/draft.js",
+        "loom/export-draft.js",
+        "loom/export-svg.js",
+        "loom/float-svg.js"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "policy_rules",
+      "lineage",
+      "export_freeze"
+    ]
+  }
+}
