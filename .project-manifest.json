@@ -107,6 +107,51 @@
       "symbols": [
         "floatSvg"
       ]
+    },
+    {
+      "id": "loom/cyclic-runs.js",
+      "path": "loom/cyclic-runs.js",
+      "symbols": [
+        "cyclicRuns"
+      ]
+    },
+    {
+      "id": "loom/cyclic-floats.js",
+      "path": "loom/cyclic-floats.js",
+      "symbols": [
+        "cyclicFloats"
+      ]
+    },
+    {
+      "id": "loom/lift-grid.js",
+      "path": "loom/lift-grid.js",
+      "symbols": [
+        "liftGrid",
+        "gridToPicks"
+      ]
+    },
+    {
+      "id": "loom/edits.js",
+      "path": "loom/edits.js",
+      "symbols": [
+        "parseEdits"
+      ]
+    },
+    {
+      "id": "loom/merge-lifts.js",
+      "path": "loom/merge-lifts.js",
+      "symbols": [
+        "mergeLifts",
+        "activeEdits",
+        "currentGrid",
+        "currentPicks",
+        "refreshFloats",
+        "resolveCell",
+        "resolveFloat",
+        "pendingConflicts",
+        "audit",
+        "mergedDraft"
+      ]
     }
   ],
   "workflows": [
@@ -206,6 +251,30 @@
         "loom/export-draft.js",
         "loom/export-svg.js",
         "loom/float-svg.js"
+      ]
+    }
+  ],
+  "workflows_extra": [
+    {
+      "id": "merge",
+      "name": "提综合版",
+      "entry": "命令行 merge-cli 与合版引擎",
+      "success": "以共同底稿叠合甲乙修改，完整循环重查浮纱，逐项处置冲突并回查决策",
+      "failure": "只按纬行拼接会漏掉跨循环末端的超限浮纱",
+      "verification": "node tools/merge-check.js",
+      "steps": [
+        "loom/edits.js (parseEdits)",
+        "loom/lift-grid.js (liftGrid)",
+        "loom/cyclic-runs.js (cyclicRuns)",
+        "loom/cyclic-floats.js (cyclicFloats)",
+        "loom/merge-lifts.js (mergeLifts/resolveCell/resolveFloat/audit)"
+      ],
+      "module_ids": [
+        "loom/edits.js",
+        "loom/lift-grid.js",
+        "loom/cyclic-runs.js",
+        "loom/cyclic-floats.js",
+        "loom/merge-lifts.js"
       ]
     }
   ],

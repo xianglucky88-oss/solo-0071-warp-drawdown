@@ -1,0 +1,7 @@
+{
+  "author": "甲师傅",
+  "edits": [
+    {"pick": 2, "end": 1, "value": 1},
+    {"pick": 4, "end": 3, "value": 0}
+  ]
+}
